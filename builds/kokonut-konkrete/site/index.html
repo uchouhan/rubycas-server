@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KokonutKonkrete | Concrete, poured right</title><meta name="description" content="Driveways, patios and foundations. Tell us about the job and get a straight price."><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#E8EAEC;color:#1B222A;line-height:1.5}
+.hero{background:#161C22;color:#fff;padding:0 20px 120px;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:36px 36px}
+.bar{max-width:640px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}.logo i{width:18px;height:18px;background:#F5B700;display:block;border-radius:3px}
+.bar a{color:#F5B700;font-weight:600;text-decoration:none;font-size:15px}
+.hero-in{max-width:640px;margin:36px auto 0}
+h1{font-size:clamp(40px,11vw,68px);line-height:.98;letter-spacing:-.035em;font-weight:900;margin:0 0 18px}
+.hero p{font-size:18px;color:#C3C9D0;margin:0 0 22px;max-width:30em}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips span{border:1px solid #3A4450;padding:7px 14px;border-radius:99px;font-size:14px;font-weight:600}
+main{max-width:640px;margin:-80px auto 0;padding:0 16px}
+.card{background:#fff;border-radius:14px;padding:24px 20px;box-shadow:0 18px 40px rgba(22,28,34,.18);border-top:5px solid #F5B700}
+.card h2{margin:0 0 4px;font-size:24px;letter-spacing:-.02em;font-weight:800}.card .sub{margin:0 0 18px;color:#6B7480;font-size:15px}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+input,select{width:100%;font:inherit;font-size:16px;padding:14px;border:1.5px solid #C9CED4;border-radius:8px;background:#fff;color:#1B222A;min-height:50px}
+input:focus,select:focus,button:focus{outline:3px solid #F5B700;outline-offset:1px;border-color:#1B222A}
+button{width:100%;margin-top:22px;background:#F5B700;color:#161C22;font:inherit;font-weight:800;font-size:17px;border:0;border-radius:8px;padding:16px;min-height:54px;cursor:pointer}
+button:hover{background:#FFC61F}button:disabled{opacity:.6;cursor:wait}
+.err{display:none;margin-top:14px;color:#B3261E;font-weight:600;font-size:15px}
+.notes{margin:16px 0 0;padding:14px;background:#F2F3F4;border-radius:8px;font-size:14px;color:#4A535E}.notes p{margin:0 0 6px}.notes p:last-child{margin:0}
+.thanks{display:none;text-align:center;padding:30px 0}.thanks b{display:block;font-size:22px;margin-bottom:6px}
+.how{margin:34px 4px;display:grid;gap:14px}.how div{padding-left:16px;border-left:4px solid #F5B700}.how b{display:block}.how span{color:#4A535E;font-size:15px}
+footer{background:#161C22;color:#C3C9D0;text-align:center;padding:26px 20px;font-size:14px}
+@media(min-width:700px){.how{grid-template-columns:repeat(3,1fr)}.card{padding:32px}}
+</style></head><body>
+<header class="hero"><div class="bar"><div class="logo"><i></i>KokonutKonkrete</div><a href="#quote">Get a quote</a></div>
+<div class="hero-in"><h1>Concrete, poured right.</h1><p>Driveways, patios and foundations. Tell us about the job and get a straight price.</p><div class="chips"><span>Driveways</span><span>Patios</span><span>Foundations</span></div></div></header>
+<main><section class="card" id="quote"><form id="f"><h2>Get a quote</h2><p class="sub">Takes about a minute.</p>
+<label for="n">Your name</label><input id="n" name="name" required autocomplete="name">
+<label for="p">Phone</label><input id="p" name="phone" type="tel" required autocomplete="tel">
+<label for="e">Email</label><input id="e" name="email" type="email" required autocomplete="email">
+<label for="j">Job type</label><select id="j" name="jobType"><option>Driveway</option><option>Patio</option><option>Foundation</option><option>Other</option></select>
+<label for="s">Approximate size</label><input id="s" name="size" required placeholder="e.g. 20x30 ft, or 600 sq ft">
+<label for="a">Job address</label><input id="a" name="address" required autocomplete="street-address" placeholder="Street, town, ZIP">
+<button type="submit" id="b">Send my quote request</button>
+<div class="err" id="er" role="alert">Something went wrong. Please try again.</div>
+<div class="notes"><p>Sent in the evening or on a weekend? We reply the next working morning.</p><p>We prefer jobs within about 20 miles of us.</p></div></form>
+<div class="thanks" id="t"><b>Thanks!</b>We got your request and will reply soon.</div></section>
+<section class="how"><div><b>Tell us about the job</b><span>Type, size and address is all we need.</span></div><div><b>We reply</b><span>The next working morning if you write after hours.</span></div><div><b>You get a straight price</b><span>No runaround.</span></div></section></main>
+<footer>KokonutKonkrete. Concrete done right.</footer>
+<script>
+var f=document.getElementById('f'),b=document.getElementById('b'),er=document.getElementById('er');
+f.addEventListener('submit',function(e){e.preventDefault();er.style.display='none';b.disabled=true;
+var body={name:f.name.value,phone:f.phone.value,email:f.email.value,jobType:f.jobType.value,size:f.size.value,address:f.address.value};
+fetch('/api/quote',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(x){
+if(x.ok){f.style.display='none';document.getElementById('t').style.display='block'}else{er.textContent=x.j&&x.j.error||'Something went wrong. Please try again.';er.style.display='block';b.disabled=false}
+}).catch(function(){er.style.display='block';b.disabled=false});});
+</script>
+</body></html>
