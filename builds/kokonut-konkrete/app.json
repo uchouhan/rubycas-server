@@ -1,0 +1,31 @@
+{
+  "domains": [],
+  "files": [],
+  "name": "kokonut-konkrete",
+  "schedules": [],
+  "site": {
+    "files": "site/"
+  },
+  "summary": "A one-page quote site for KokonutKonkrete with a request form (name, phone, email, job type, size, job address). Every request is kept in one place.",
+  "tables": [
+    {
+      "key": "kind",
+      "name": "requests",
+      "sort": "id"
+    }
+  ],
+  "v": 1,
+  "web": [
+    {
+      "code": {
+        "inline": "export async function handler(request, runtime) {\n  if (request.method !== 'POST') return { status: 405, body: { error: 'POST only' } };\n  let d;\n  try { d = JSON.parse(request.body || '{}'); } catch (e) { return { status: 400, body: { error: 'Bad request' } }; }\n  const clean = (v, n) => String(v == null ? '' : v).trim().slice(0, n);\n  const r = {\n    name: clean(d.name, 120),\n    phone: clean(d.phone, 40),\n    email: clean(d.email, 160),\n    jobType: clean(d.jobType, 40),\n    size: clean(d.size, 120),\n    address: clean(d.address, 300)\n  };\n  if (!r.name || !r.phone || !r.email || !r.jobType || !r.size || !r.address) {\n    return { status: 400, body: { error: 'Please fill in every field.' } };\n  }\n  if (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(r.email)) {\n    return { status: 400, body: { error: 'Please check your email.' } };\n  }\n  const h = request.headers || {};\n  const check = h['x-platform-check'] === '1';\n  const now = new Date().toISOString();\n  r.receivedAt = now;\n  r.test = check;\n  r.status = 'new';\n  const id = now + '-' + Math.random().toString(36).slice(2, 8);\n  r.id = id;\n  await runtime.table('requests').put('quote', r, id);\n  return { status: 200, body: { ok: true } };\n}\n"
+      },
+      "hosts": [],
+      "memoryMb": 128,
+      "path": "/api/quote",
+      "runtime": "node22",
+      "seconds": 10,
+      "secrets": []
+    }
+  ]
+}
